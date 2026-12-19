@@ -1,59 +1,184 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel Task Manager
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A simple and responsive Task Management application built using **Laravel, PHP, MySQL, and Tailwind CSS**. The application allows users to create, view, edit, and delete tasks while keeping task information stored in a database.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Create Tasks:** Add new tasks with a title, short description, and additional details.
+- **View Tasks:** Display tasks and their descriptions.
+- **Edit Tasks:** Update existing task information.
+- **Delete Tasks:** Remove tasks from the database.
+- **Task Completion:** Mark tasks as completed or pending.
+- **Validation:** Form validation with appropriate error messages.
+- **Success Notifications:** Flash messages after successful operations.
+- **Responsive UI:** Clean and modern interface built with Tailwind CSS.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Screenshots
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 1. Main Task List
 
-## Learning Laravel
+Displays the available tasks and provides options to manage them.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+![Main Task List](images/mainpg.png)
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 2. Create Task
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Allows users to create a new task by entering its title and description.
 
-## Agentic Development
+![Create Task](images/create.png)
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 3. Edit Task
+
+Allows users to modify the details of an existing task.
+
+![Edit Task](images/edit.png)
+
+### 4. View Task
+
+Displays the complete details of an individual task, including its description, status, and timestamps.
+
+![View Task](images/show.png)
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| PHP | Backend programming |
+| Laravel | Web application framework |
+| MySQL | Database management |
+| Blade | Templating engine |
+| Tailwind CSS | UI styling |
+| Alpine.js | Lightweight frontend interactions |
+| HTML | Application structure |
+
+## Installation and Setup
+
+Follow these steps to run the project locally.
+
+### Prerequisites
+
+- PHP
+- Composer
+- MySQL
+- Node.js (if required by your Laravel setup)
+
+### 1. Clone the Repository
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone <your-repository-url>
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Navigate to the Project Directory
 
-## Contributing
+```bash
+cd <project-folder>
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 3. Install Dependencies
 
-## Code of Conduct
+```bash
+composer install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4. Configure Environment Variables
 
-## Security Vulnerabilities
+Create your environment file:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+cp .env.example .env
+```
 
-## License
+Generate the application key:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-"# Task-Manager" 
+```bash
+php artisan key:generate
+```
+
+### 5. Configure Database
+
+Open the `.env` file and update your database credentials:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=task_manager
+DB_USERNAME=root
+DB_PASSWORD=your_password
+```
+
+Create the corresponding database in MySQL.
+
+### 6. Run Database Migrations
+
+```bash
+php artisan migrate
+```
+
+### 7. Start the Development Server
+
+```bash
+php artisan serve
+```
+
+Open the application in your browser:
+
+```text
+http://127.0.0.1:8000
+```
+
+## Project Structure
+
+```text
+project-folder/
+│
+├── app/
+│   └── Models/
+│       └── Task.php
+│
+├── database/
+│   └── migrations/
+│
+├── resources/
+│   └── views/
+│       ├── layouts/
+│       │   └── app.blade.php
+│       ├── show.blade.php
+│       └── form.blade.php
+│
+├── routes/
+│   └── web.php
+│
+├── images/
+│   ├── create.png
+│   ├── edit.png
+│   ├── mainpg.png
+│   └── show.png
+│
+├── .env.example
+├── artisan
+└── composer.json
+```
+
+## Learning Objectives
+
+This project was developed to gain practical experience with:
+
+- Laravel fundamentals and MVC architecture.
+- CRUD (Create, Read, Update, Delete) operations.
+- Database connectivity and migrations.
+- Handling HTTP requests and routes.
+- Blade templating and form validation.
+- Styling web applications using Tailwind CSS.
+
+## Future Improvements
+
+- User authentication and registration.
+- Task search and filtering.
+- Task deadlines and priority levels.
+- Pagination for large task lists.
+- Dashboard with task statistics.
+
+---
+
+**Developed as a hands-on project to strengthen Laravel and PHP development skills.**
